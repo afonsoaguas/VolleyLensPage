@@ -9,7 +9,7 @@
           "offsetSeconds": 0
         }
       ]
-    }
+    },
     {
       "id": "gdscascais-famoesc",
       "scout": "scouts/GDSCascais-FamoesC.dvw",
@@ -19,9 +19,9 @@
           "offsetSeconds": 0
         }
       ]
-    }
+    },
     {
-      "id": "gdscascais-v4all 1",
+      "id": "gdscascais-v4all-1",
       "scout": "scouts/&XXX00 GDSCascais vs Volley4All_1.dvw",
       "videos": [
         {
@@ -29,9 +29,9 @@
           "offsetSeconds": 0
         }
       ]
-    }
+    },
     {
-      "id": "gdscascais-cpa 1",
+      "id": "gdscascais-cpa-1",
       "scout": "scouts/&XXX00 GDSCascais vs Colegio P 05122026.dvw",
       "videos": [
         {
@@ -39,7 +39,7 @@
           "offsetSeconds": 0
         }
       ]
-    }
+    },
     {
       "id": "gdscascais-efl",
       "scout": "scouts/&XXX00 GDSCascais vs Escola F.dvw",
@@ -49,7 +49,7 @@
           "offsetSeconds": 0
         }
       ]
-    }
+    },
     {
       "id": "gdscascais-odivelas",
       "scout": "scouts/&XXX00 GDSCascais vs Odivelas S.dvw",
@@ -59,7 +59,7 @@
           "offsetSeconds": 0
         }
       ]
-    }
+    },
     {
       "id": "gdscascais-cpa",
       "scout": "scouts/&XXX00 GDSCascais vs Colegio P.dvw",
