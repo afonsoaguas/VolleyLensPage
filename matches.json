@@ -69,6 +69,26 @@
           "offsetSeconds": 0
         }
       ]
+    },
+    {
+      "id": "gdscascais-sv",
+      "scout": "scouts/&XXX00 GDSCascais vs Associoação.dvw",
+      "videos": [
+        {
+          "id": "PBqXc_fZCpE",
+          "offsetSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "gdscascais-cam",
+      "scout": "scouts/&XXX00 GDSCascais vs Clube A.dvw",
+      "videos": [
+        {
+          "id": "-NKGxOmpKE8",
+          "offsetSeconds": 0
+        }
+      ]
     }
   ]
 }
