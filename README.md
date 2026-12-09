@@ -112,6 +112,8 @@ Rebuild and push `docs` yourself when changing the match catalogue.
 ## Features and limitations
 
 - Player/team tables, all sets or individual sets, and raw evaluations for all seven skills.
+- The player table includes defence (skill D): `Dig` is total attempts; `Dig=`, `Dig/`, `Dig-`, `Dig!`, `Dig+` and `Dig#` count the original scout evaluations. Header tooltips and Definitions and limitations explain these columns. They follow the team/set filters and link to matching action clips where video is configured and actions exist.
+- Defence columns read the existing per-player/per-team `skills.D` data, so previously published match JSON does not need rebuilding.
 - Click counts to play matching actions in scout order; Previous, Next, Replay and Back to statistics controls.
 - Reception/kill percentages link to successful (numerator) actions; attack efficiency links to all attacks.
 - Fixed code-based metrics, not proprietary weighted DV4 player ratings.
@@ -131,4 +133,4 @@ python -m unittest -q
 
 Tests use synthetic fixtures and require no DV4 application or third-party Python packages.
 
-For browser playback regression checks, serve the project root (rather than `docs`) with a local HTTP server and open `browser-tests.html`. These checks mock YouTube; they do not contact it. The test runner is outside `docs`, so it is not deployed to Pages.
+For browser statistics and playback regression checks, serve the project root (rather than `docs`) with a local HTTP server and open `browser-tests.html`. These checks mock YouTube; they do not contact it. The test runner is outside `docs`, so it is not deployed to Pages.

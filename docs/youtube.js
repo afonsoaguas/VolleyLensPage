@@ -8,6 +8,8 @@ const STAT_ACTIONS = {
   positiveReception: [["R", "+#"]], perfectReception: [["R", "#"]],
   attacks: [["A"]], kills: [["A", "#"]], attackErrors: [["A", "="]], blocked: [["A", "/"]],
   killPercent: [["A", "#"]], attackEfficiency: [["A"]], blockPoints: [["B", "#"]],
+  "skills.D.total": [["D"]],
+  ...Object.fromEntries(["=", "/", "-", "!", "+", "#"].map(grade => [`skills.D.grades.${grade}`, [["D", grade]]])),
 };
 
 function statisticActions(actions, side, player, set, rules) {

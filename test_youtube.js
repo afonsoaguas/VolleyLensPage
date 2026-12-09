@@ -1,12 +1,5 @@
 "use strict";
 
-function node(tag, text, className) {
-  const element = document.createElement(tag);
-  if (text !== undefined) element.textContent = text;
-  if (className) element.className = className;
-  return element;
-}
-
 async function runTests() {
   let assertions = 0;
   const check = (condition, message) => {
@@ -26,6 +19,83 @@ async function runTests() {
   check(statisticActions(actions, "*", 17, "2", [["A"]]).length === 1, "Set filter");
   check(statisticActions(actions, "*", null, "all", [["A"]]).length === 1, "Unassigned filter");
   check(statisticActions(actions, "*", undefined, "all", [["A"]]).length === 5, "Team total");
+  const defence = [
+    ...["=", "/", "-", "!", "+", "#"].map(grade => make({ skill: "D", grade })),
+    make({ skill: "D", grade: "#", set: 2 }),
+    make({ skill: "D", grade: "+", player: 4 }),
+    make({ skill: "D", grade: "=", player: null }),
+    make({ skill: "D", grade: "!", side: "a" }),
+    make(),
+  ];
+  const defenceRow = (number, selected) => ({
+    number, name: number === null ? "Unassigned" : `Player ${number}`, libero: false,
+    ...Object.fromEntries(STAT_COLUMNS.filter(([key]) => !key.includes(".")).map(([key, , , percent]) => [key, percent ? null : 0])),
+    skills: Object.fromEntries(Object.keys(SKILL_NAMES).map(skill => [skill, {
+      total: selected.filter(action => action.skill === skill).length,
+      grades: Object.fromEntries(["=", "/", "-", "!", "+", "#"].map(grade => [
+        grade, selected.filter(action => action.skill === skill && action.grade === grade).length,
+      ])),
+    }])),
+  });
+  const summary = selected => ({
+    actionCount: selected.length,
+    teams: ["*", "a"].map(side => {
+      const teamActions = selected.filter(action => action.side === side);
+      return {
+        side, name: side === "*" ? "Home" : "Away", totals: defenceRow(undefined, teamActions),
+        players: [17, 4, 9, null].map(number => defenceRow(number, teamActions.filter(action => action.player === number))),
+      };
+    }),
+  });
+  let selection = null;
+  const panelData = {
+    match: { videos: [{ id: "7yl0EOYuQ64", offsetSeconds: 0 }] },
+    all: summary(defence), sets: [1, 2].map(number => ({ number, ...summary(defence.filter(action => action.set === number)) })),
+    actions: defence, scores: [], warnings: [], auxiliaryRecords: 0,
+  };
+  const panel = statisticsPanel(panelData, {
+    reset() { selection = null; },
+    showActions(selected) { selection = selected; },
+  });
+  const tables = () => panel.querySelectorAll(".stats-output > .stats-table-wrap table");
+  const digCell = (table, row, key) => {
+    const index = STAT_COLUMNS.findIndex(column => column[0] === key) + 2;
+    return table.querySelector(row).children[index];
+  };
+  const totalKey = "skills.D.total";
+  check(digCell(tables()[0], "tbody tr", totalKey).textContent === "7", "Player defence attempts use existing nested JSON");
+  digCell(tables()[0], "tbody tr", totalKey).querySelector("button").click();
+  check(selection.length === 7 && selection.every(action => action.skill === "D" && action.player === 17 && action.side === "*"), "Total defence clips include every evaluation");
+  check(digCell(tables()[0], "tfoot tr", totalKey).textContent === "9", "Team defence total includes other and unassigned players");
+  for (const grade of ["=", "/", "-", "!", "+", "#"]) {
+    const key = `skills.D.grades.${grade}`;
+    const count = grade === "#" ? 2 : 1;
+    const button = digCell(tables()[0], "tbody tr", key).querySelector("button");
+    check(button.textContent === String(count), `Rendered defence grade ${grade}`);
+    button.click();
+    check(selection.length === count && selection.every(action => action.skill === "D" && action.grade === grade && action.player === 17 && action.side === "*"), `Defence clips ${grade}`);
+  }
+  check(digCell(tables()[0], "tbody tr:nth-child(3)", totalKey).textContent === "0"
+    && !digCell(tables()[0], "tbody tr:nth-child(3)", totalKey).querySelector("button"), "No attempts renders a non-clickable zero");
+  digCell(tables()[0], "tbody tr:last-child", totalKey).querySelector("button").click();
+  check(selection.length === 1 && selection[0].player === null, "Unassigned defence clips");
+  const setSelect = panel.querySelector("#stats-set");
+  setSelect.value = "2";
+  setSelect.dispatchEvent(new Event("change"));
+  check(selection === null, "Changing set resets playback");
+  digCell(tables()[0], "tbody tr", totalKey).querySelector("button").click();
+  check(selection.length === 1 && selection[0].set === 2, "Defence clips follow set filter");
+  setSelect.value = "all";
+  setSelect.dispatchEvent(new Event("change"));
+  const teamSelect = panel.querySelector("#stats-team");
+  teamSelect.value = "a";
+  teamSelect.dispatchEvent(new Event("change"));
+  check(tables().length === 1 && tables()[0].caption.textContent.startsWith("Away"), "Defence follows team filter");
+  digCell(tables()[0], "tfoot tr", totalKey).querySelector("button").click();
+  check(selection.length === 1 && selection[0].side === "a", "Team defence clips respect side");
+  const noVideo = statisticsPanel({ ...panelData, match: { videos: [] } }, { reset() {} });
+  check(!noVideo.querySelector(".stats-output > .stats-table-wrap .stat-link")
+    && digCell(noVideo.querySelector(".stats-output > .stats-table-wrap table"), "tbody tr", totalKey).textContent === "7", "Defence remains visible without video");
   const videos = [{ id: "7yl0EOYuQ64", offsetSeconds: 5 }, { id: "abcdefghijk", offsetSeconds: -10 }];
   const clip = timedClip(make(), videos);
   check(clip.start === 23 && clip.end === 29 && clip.seconds === 25, "Positive offset");

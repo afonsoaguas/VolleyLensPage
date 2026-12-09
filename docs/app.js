@@ -80,6 +80,10 @@ const STAT_COLUMNS = [
   ["killPercent", "Kill%", "Attack kills / attack attempts", true],
   ["attackEfficiency", "Eff%", "(Kills - attack errors - blocked attacks) / attack attempts", true],
   ["blockPoints", "BP", "Blocks graded #"],
+  ["skills.D.total", "Dig", "Defence attempts (skill D)"],
+  ...["=", "/", "-", "!", "+", "#"].map(grade => [
+    `skills.D.grades.${grade}`, `Dig${grade}`, `Defence attempts graded ${grade} (original scout evaluation)`,
+  ]),
 ];
 
 function statisticsPanel(data, playback) {
@@ -159,7 +163,7 @@ function statisticsPanel(data, playback) {
         name.scope = "row";
         tr.append(name);
         for (const [key, label, , percent] of STAT_COLUMNS) {
-          const value = player[key];
+          const value = key.split(".").reduce((value, part) => value[part], player);
           tr.append(cell(value === null ? "-" : percent ? `${value.toFixed(1)}%` : String(value), STAT_ACTIONS[key], team, total ? undefined : player, label, key));
         }
         return tr;

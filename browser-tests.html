@@ -3,8 +3,17 @@
 <head>
   <meta charset="utf-8">
   <title>VolleyLens static playback tests</title>
-  <script src="./docs/youtube.js" defer></script>
-  <script src="./test_youtube.js" defer></script>
+  <base href="./docs/">
+  <script src="./youtube.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="../test_youtube.js" defer></script>
 </head>
-<body><h1>Browser regression checks</h1><pre id="result">Running...</pre></body>
+<body>
+  <h1>Browser regression checks</h1><pre id="result">Running...</pre>
+  <div hidden>
+    <p id="status"></p><input id="search"><button id="back-library"></button>
+    <div id="library"><p id="result-count"></p><div id="cards"></div></div>
+    <div id="match"><h2 id="match-title"></h2><p id="match-info"></p><div id="match-content"></div></div>
+  </div>
+</body>
 </html>
